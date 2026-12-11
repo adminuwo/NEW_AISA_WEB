@@ -1,0 +1,177 @@
+@import "tailwindcss";
+
+:root,
+[data-theme="Light"] {
+  --bg-top: #FFFFFF;
+  --bg-mid: #F9FAFC;
+  --bg-bottom: #F3F6FA;
+  --card-bg: #FFFFFF;
+  --card-border: rgba(148, 163, 184, 0.2);
+  --surface-bg: #F8FAFC;
+  --primary: #5B52EC;
+  --primary-text: #4C42D4;
+  --pill-bg: #EEF2FF;
+  --text-dark: #1E293B;
+  --text-muted: #526075;
+  --text-subtle: #94A3B8;
+  --border-light: rgba(148, 163, 184, 0.18);
+  --input-bg: #FFFFFF;
+  --suggestion-bg: #FFFFFF;
+  --suggestion-border: rgba(203, 213, 225, 0.7);
+  --sidebar-bg: #F9FAFC;
+  --sidebar-gradient: linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 55%, #F1F5F9 100%);
+  --modal-gradient: linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 55%, #F1F5F9 100%);
+}
+
+[data-theme="Dark"] {
+  --bg-top: #0C0E16;
+  --bg-mid: #131727;
+  --bg-bottom: #191E32;
+  --card-bg: #1E2236;
+  --card-border: rgba(167, 139, 250, 0.18);
+  --surface-bg: #161A2C;
+  --primary: #8B5CF6;
+  --primary-text: #C4B5FD;
+  --pill-bg: rgba(139, 92, 246, 0.22);
+  --text-dark: #F8FAFC;
+  --text-muted: #CBD5E1;
+  --text-subtle: #94A3B8;
+  --border-light: rgba(148, 163, 184, 0.18);
+  --input-bg: #1E2236;
+  --suggestion-bg: #1E2235;
+  --suggestion-border: rgba(167, 139, 250, 0.26);
+  --sidebar-bg: #101424;
+  --sidebar-gradient: linear-gradient(180deg, #0F1322 0%, #14192C 55%, #181E35 100%);
+  --modal-gradient: linear-gradient(180deg, #1E2236 0%, #191D30 55%, #15192B 100%);
+}
+
+html,
+body {
+  min-height: 100%;
+  overflow-x: hidden;
+  background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 55%, var(--bg-bottom) 100%);
+  color: var(--text-dark);
+  font-family: var(--font-inter), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.aisa-gradient-bg {
+  background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 55%, var(--bg-bottom) 100%);
+}
+
+.aisa-card {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  box-shadow: 0 10px 32px -14px rgba(79, 70, 229, 0.12), 0 4px 12px -4px rgba(15, 23, 42, 0.04);
+}
+
+/* Custom sleek scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(120, 105, 190, 0.28);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(79, 70, 229, 0.45);
+}
+
+/* Markdown styling inside AI replies */
+.aisa-markdown h1,
+.aisa-markdown h2,
+.aisa-markdown h3 {
+  font-weight: 700;
+  margin-top: 0.9em;
+  margin-bottom: 0.4em;
+  color: var(--text-dark);
+}
+
+.aisa-markdown h1 { font-size: 1.25rem; }
+.aisa-markdown h2 { font-size: 1.1rem; }
+.aisa-markdown h3 { font-size: 1rem; }
+
+.aisa-markdown p {
+  margin: 0.45em 0;
+  line-height: 1.65;
+}
+
+.aisa-markdown ul,
+.aisa-markdown ol {
+  margin: 0.5em 0;
+  padding-left: 1.35rem;
+}
+
+.aisa-markdown ul { list-style-type: disc; }
+.aisa-markdown ol { list-style-type: decimal; }
+
+.aisa-markdown li {
+  margin: 0.25em 0;
+  line-height: 1.55;
+}
+
+.aisa-markdown table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0.75em 0;
+  font-size: 0.875rem;
+  overflow-x: auto;
+  display: block;
+}
+
+.aisa-markdown th,
+.aisa-markdown td {
+  border: 1px solid var(--border-light);
+  padding: 0.5rem 0.75rem;
+  text-align: left;
+}
+
+.aisa-markdown th {
+  background: var(--pill-bg);
+  font-weight: 600;
+}
+
+.aisa-markdown code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.85em;
+  background: var(--pill-bg);
+  color: var(--primary-text);
+  padding: 0.15rem 0.35rem;
+  border-radius: 0.375rem;
+}
+
+.aisa-markdown pre {
+  margin: 0.75em 0;
+  border-radius: 0.75rem;
+  overflow-x: auto;
+}
+
+.aisa-markdown pre code {
+  display: block;
+  background: #0F172A;
+  color: #F8FAFC;
+  padding: 0.9rem 1rem;
+  border-radius: 0.75rem;
+  font-size: 0.83rem;
+  line-height: 1.55;
+}
+
+.aisa-markdown blockquote {
+  border-left: 3px solid var(--primary);
+  padding-left: 0.85rem;
+  margin: 0.6em 0;
+  color: var(--text-muted);
+}
+
+.aisa-markdown a {
+  color: var(--primary);
+  text-decoration: underline;
+}
+
