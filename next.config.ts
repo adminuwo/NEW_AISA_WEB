@@ -20,6 +20,10 @@ const nextConfig: NextConfig = {
         protocol: "https",
         hostname: "res.cloudinary.com",
       },
+      {
+        protocol: "https",
+        hostname: "aisastorageobject.blob.core.windows.net",
+      },
     ],
   },
   async headers() {
