@@ -10,7 +10,7 @@ import React, {
   useState,
 } from 'react';
 import { createPortal } from 'react-dom';
-import { AlertCircle, CheckCircle2 } from 'lucide-react';
+import { AlertCircle } from 'lucide-react';
 import { useLanguage } from '@/context/LanguageContext';
 
 export interface PopupButton {
@@ -123,7 +123,6 @@ export function PopupProvider({ children }: { children: React.ReactNode }) {
       : [{ text: t('okBtn') || 'OK', style: 'default' }];
   const isTwoButtons = buttons.length === 2;
   const isError = popup?.type === 'error';
-  const isSuccess = popup?.type === 'success';
 
   const handleBackdropClick = () => {
     if (!popup) return;
@@ -169,11 +168,6 @@ export function PopupProvider({ children }: { children: React.ReactNode }) {
                         alt="AISA™"
                         className="h-12 w-12 rounded-2xl object-contain"
                       />
-                      {isSuccess && (
-                        <span className="absolute -right-1.5 -bottom-1.5 flex h-5 w-5 items-center justify-center rounded-full bg-emerald-500 text-white shadow-xs">
-                          <CheckCircle2 className="h-3.5 w-3.5" />
-                        </span>
-                      )}
                     </>
                   )}
                 </div>

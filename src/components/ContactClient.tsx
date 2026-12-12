@@ -97,13 +97,6 @@ export function ContactClient() {
         <h2>{t('supportDesk') || 'Send us a Message'}</h2>
       </div>
 
-      {success && (
-        <div className="flex items-center gap-2 rounded-xl border border-emerald-300 bg-emerald-50 px-3.5 py-2.5 text-xs font-medium text-emerald-800">
-          <CheckCircle2 className="h-4 w-4 shrink-0" />
-          <span>{success}</span>
-        </div>
-      )}
-
       {error && (
         <div className="rounded-xl border border-rose-300 bg-rose-50 px-3.5 py-2.5 text-xs font-medium text-rose-800">
           {error}

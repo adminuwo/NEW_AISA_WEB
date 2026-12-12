@@ -1,50 +1,50 @@
 import React from 'react';
-import Link from 'next/link';
 import type { Metadata } from 'next';
-import { ArrowRight } from 'lucide-react';
-import { AboutAisaView } from '@/components/AboutAisaView';
-import { BackButton } from '@/components/BackButton';
+import { AboutUs } from '@/components/AboutUs';
 import { WebsiteShell } from '@/components/WebsiteShell';
 import { buildPageMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = buildPageMetadata({
-  title: 'About AISA™ — UWO™ Ecosystem (aisa24.com)',
+  title: 'About AISA™ — an AI assistant by UWO™ (Unified Web Options & Services Pvt. Ltd.)',
   description:
-    'Learn about AISA™ and AI MALL™ powered by Unified Web Options & Services (UWO™) — bringing conversational AI and specialized neural agents together.',
+    'AISA™ is an AI assistant made by Unified Web Options & Services Private Limited (UWO™), Jabalpur. Chat in 19 languages, analyse files and images, and use one account on web, Android and iOS.',
   path: '/about',
-  keywords: ['About AISA', 'What is AISA', 'UWO AISA', 'AI Mall', 'aisa24.com'],
+  keywords: [
+    'About AISA',
+    'What is AISA',
+    'UWO',
+    'Unified Web Options & Services Private Limited',
+    'AI assistant India',
+    'aisa24.com',
+  ],
 });
+
+const orgJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: 'AISA™',
+  legalName: 'Unified Web Options & Services Private Limited',
+  alternateName: 'UWO™',
+  url: 'https://aisa24.com',
+  email: 'admin@uwo24.com',
+  telephone: '+91-8358990909',
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: 'Jabalpur',
+    addressRegion: 'Madhya Pradesh',
+    addressCountry: 'IN',
+  },
+};
 
 export default function AboutPage() {
   return (
     <WebsiteShell>
-      <article className="mx-auto max-w-4xl space-y-6 px-4 py-10 sm:px-6 lg:py-14">
-        <BackButton fallbackHref="/" />
-        <AboutAisaView />
-
-        <div className="flex flex-wrap justify-center gap-3 pt-2">
-          <Link
-            href="/chat"
-            className="inline-flex items-center gap-2 rounded-2xl px-6 py-3 text-sm font-bold text-white shadow-md"
-            style={{
-              background: 'linear-gradient(90deg, #7C3AED 0%, #5B46F6 100%)',
-            }}
-          >
-            <span>Explore AISA™ App</span>
-            <ArrowRight className="h-4 w-4" />
-          </Link>
-          <Link
-            href="/contact"
-            className="rounded-2xl border px-6 py-3 text-sm font-bold transition hover:opacity-90"
-            style={{
-              background: 'var(--card-bg)',
-              borderColor: 'var(--card-border)',
-              color: 'var(--text-dark)',
-            }}
-          >
-            Contact Us
-          </Link>
-        </div>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }}
+      />
+      <article className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:py-20">
+        <AboutUs />
       </article>
     </WebsiteShell>
   );

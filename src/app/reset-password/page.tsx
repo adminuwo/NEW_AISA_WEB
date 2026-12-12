@@ -112,11 +112,6 @@ export default function ResetPasswordPage() {
             {error}
           </div>
         )}
-        {info && (
-          <div className="mb-4 rounded-xl border border-emerald-300 bg-emerald-50 px-3 py-2 text-xs text-emerald-700">
-            {info}
-          </div>
-        )}
 
         {step === 'request' ? (
           <form onSubmit={handleRequestOtp} className="space-y-4">

@@ -85,6 +85,8 @@ export interface ExtendedTranslationStrings {
   legalPrivacy3Body: string;
   legalPrivacy4Title: string;
   legalPrivacy4Body: string;
+  legalPrivacy5Title: string;
+  legalPrivacy5Body: string;
   legalTermsMeta: string;
   legalTerms1Title: string;
   legalTerms1Body: string;
@@ -337,7 +339,7 @@ export const EN_EXTENDED_STRINGS: ExtendedTranslationStrings = {
   helpMissingMsg: 'Please describe your question or issue before submitting.',
   helpSubmittedTitle: 'Ticket Submitted',
   helpSubmittedMsg:
-    'Thank you! Our AI-Mall™ support team has received your ticket and will respond shortly.',
+    'Thank you! Our AISA™ support team has received your ticket and will respond shortly.',
   helpSupportNotice: 'Support Notice',
 
   aboutTitle: 'About AISA™',
@@ -376,6 +378,9 @@ export const EN_EXTENDED_STRINGS: ExtendedTranslationStrings = {
   legalPrivacy4Title: '4. Your Privacy Controls',
   legalPrivacy4Body:
     'You can turn off Chat Conversation History anytime in Preferences, or permanently delete your account and saved history from Profile.',
+  legalPrivacy5Title: "5. Account Deletion",
+  legalPrivacy5Body:
+    "You can delete your AISA™ account at any time from Settings → Delete Account. To confirm, you must type DELETE. When you do:\n• Your account and profile information are permanently removed.\n• Your saved chats and chat history are permanently deleted.\n• You are signed out on every device, and those sessions can no longer access your data.\n• Deletion takes effect immediately and cannot be undone. We cannot restore a deleted account.\n• A confirmation email is sent to your registered email address.\nA limited set of records may be kept where the law requires, or for security and fraud prevention.",
   legalTermsMeta: 'Effective Date: October 2026 • Version: 2.4',
   legalTerms1Title: '1. Terms of Use',
   legalTerms1Body:

@@ -1,25 +1,16 @@
 import React from 'react';
 import Link from 'next/link';
 import type { Metadata } from 'next';
-import {
-  ArrowRight,
-  Bot,
-  CheckCircle2,
-  FileSearch,
-  Globe2,
-  Lock,
-  Mic,
-  Smartphone,
-  Sparkles,
-  Store,
-} from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
+import { LANDING_FAQS, LandingSections } from '@/components/LandingSections';
+import { Sparkles } from '@/components/Sparkles';
 import { WebsiteShell } from '@/components/WebsiteShell';
 import { buildPageMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = buildPageMetadata({
-  title: 'AISA™ — Artificial Intelligence Super App & AI Mall (aisa24.com)',
+  title: 'AISA™ — The Future of Conversational AI | Powered by UWO™ (aisa24.com)',
   description:
-    'Discover AISA™ (aisa24.com) — your unified AI assistant and AI Mall marketplace. Chat in 19+ languages, automate tasks, analyze files & images, and explore AI Legal, UWO Connect, and AI Education.',
+    'AISA™ (aisa24.com) is an AI assistant by UWO™ for research, creative content and data analysis. Chat in 19 languages, analyse files and images, and use one account on web, Android and iOS.',
   path: '/',
   keywords: [
     'AISA',
@@ -27,325 +18,99 @@ export const metadata: Metadata = buildPageMetadata({
     'AISA24',
     'aisa24.com',
     'AISA Super App',
-    'AI Mall India',
+    'Conversational AI',
     'AI Assistant Online',
+    'UWO',
   ],
 });
 
-const FEATURE_HIGHLIGHTS = [
-  {
-    icon: Globe2,
-    title: '19+ Global & Indian Languages',
-    desc: 'Chat and get voice replies in English, Hindi, Marathi, Bengali, Tamil, Telugu, Gujarati, Arabic, Spanish, French, and more.',
-  },
-  {
-    icon: Mic,
-    title: 'Voice Input & Natural Speech',
-    desc: 'Speak naturally to AISA™ and listen to replies hands-free on both web and mobile.',
-  },
-  {
-    icon: FileSearch,
-    title: 'Image & Document Intelligence',
-    desc: 'Upload PDFs, documents, or photos for instant summaries, explanations, and smart insights.',
-  },
-  {
-    icon: Store,
-    title: 'AI Productivity Suite',
-    desc: 'Automate workflows, draft content, analyze research, and manage tasks in one workspace.',
-  },
-  {
-    icon: Lock,
-    title: '4-Digit Chat Lock & Privacy',
-    desc: 'Lock sensitive chats with a 4-digit PIN, manage active devices, and control history sync.',
-  },
-  {
-    icon: Smartphone,
-    title: 'Synced Across Web & Mobile',
-    desc: 'Same AISA™ account, same backend, same chats, tasks, and agents on aisa24.com, Android, and iOS.',
-  },
-];
+const faqJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: LANDING_FAQS.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
+};
 
 export default function HomePage() {
   return (
-    <WebsiteShell>
-      {/* Hero Section */}
-      <section className="mx-auto max-w-7xl px-4 pt-12 pb-16 sm:px-6 lg:pt-20 lg:pb-24">
-        <div className="grid items-center gap-12 lg:grid-cols-12">
-          <div className="space-y-6 lg:col-span-7">
-            <h1
-              className="text-4xl font-extrabold tracking-tight sm:text-5xl lg:text-6xl"
-              style={{ color: 'var(--text-dark)' }}
-            >
-              Your Intelligent{' '}
-              <span
-                className="bg-clip-text text-transparent"
-                style={{
-                  backgroundImage: 'linear-gradient(90deg, #5B52EC 0%, #8B5CF6 100%)',
-                }}
-              >
-                AI Super App
-              </span>{' '}
-              &amp; AI Mall
-            </h1>
+    <WebsiteShell variant="landing">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+      />
+      <section
+        className="aisa-snap relative flex min-h-[100vh] min-h-[100svh] items-center justify-center overflow-hidden px-4 pb-28 pt-32 sm:px-6"
+        style={{ background: 'var(--hero-bg)' }}
+      >
+        <Sparkles />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-32"
+          style={{ background: 'linear-gradient(180deg, transparent 0%, color-mix(in srgb, var(--sec-hero) 50%, var(--sec-blue) 50%) 100%)' }}
+        />
+        {/* Soft colour glows behind the headline */}
+        <div
+          className="aisa-float pointer-events-none absolute left-[8%] top-[28%] h-72 w-72 rounded-full blur-3xl sm:h-96 sm:w-96"
+          style={{ background: 'rgba(96, 165, 250, 0.28)' }}
+        />
+        <div
+          className="aisa-float-slow pointer-events-none absolute right-[6%] top-[22%] h-72 w-72 rounded-full blur-3xl sm:h-96 sm:w-96"
+          style={{ background: 'rgba(192, 132, 252, 0.28)' }}
+        />
 
-            <p
-              className="max-w-2xl text-base leading-relaxed sm:text-lg"
-              style={{ color: 'var(--text-muted)' }}
-            >
-              Meet <strong>AISA™ (aisa24.com)</strong> — chat effortlessly in 19+ languages,
-              analyze documents and images, manage tasks &amp; reminders, and discover specialized
-              AI agents synced seamlessly with the AISA™ mobile app.
-            </p>
+        <div className="relative mx-auto flex max-w-4xl flex-col items-center text-center">
+          <span
+            className="aisa-hero-in inline-flex items-center rounded-full border px-4 py-1.5 text-xs font-bold tracking-wide"
+            style={{
+              background: 'var(--pill-bg)',
+              borderColor: 'var(--suggestion-border)',
+              color: 'var(--primary-text)',
+            }}
+          >
+            Powered by UWO™
+          </span>
 
-            <div className="flex flex-wrap items-center gap-3.5 pt-2">
-              <Link
-                href="/chat"
-                className="inline-flex items-center gap-2 rounded-2xl px-6 py-3.5 text-sm font-bold text-white shadow-lg transition hover:-translate-y-0.5 hover:opacity-95"
-                style={{
-                  background: 'linear-gradient(90deg, #7C3AED 0%, #5B46F6 100%)',
-                }}
-              >
-                <Sparkles className="h-4 w-4" />
-                <span>Explore AISA™ App</span>
-                <ArrowRight className="h-4 w-4" />
-              </Link>
-
-              <Link
-                href="/login"
-                className="inline-flex items-center gap-2 rounded-2xl border px-6 py-3.5 text-sm font-bold shadow-xs transition hover:opacity-90"
-                style={{
-                  background: 'var(--card-bg)',
-                  borderColor: 'var(--card-border)',
-                  color: 'var(--primary-text)',
-                }}
-              >
-                <span>Sign In</span>
-              </Link>
-
-              <Link
-                href="/features"
-                className="inline-flex items-center gap-2 rounded-2xl border px-5 py-3.5 text-sm font-bold transition hover:opacity-90"
-                style={{
-                  background: 'var(--pill-bg)',
-                  borderColor: 'var(--suggestion-border)',
-                  color: 'var(--primary-text)',
-                }}
-              >
-                <span>Explore Features</span>
-              </Link>
-            </div>
-
-            <div
-              className="flex flex-wrap items-center gap-5 pt-2 text-xs font-semibold"
-              style={{ color: 'var(--text-muted)' }}
-            >
-              <span className="inline-flex items-center gap-1.5">
-                <CheckCircle2 className="h-4 w-4" style={{ color: 'var(--primary)' }} />
-                Free to start
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <CheckCircle2 className="h-4 w-4" style={{ color: 'var(--primary)' }} />
-                Synced with Android &amp; iOS
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <CheckCircle2 className="h-4 w-4" style={{ color: 'var(--primary)' }} />
-                19+ Languages Supported
-              </span>
-            </div>
-          </div>
-
-          {/* Mobile-App-Inspired Interactive Preview Card */}
-          <div className="lg:col-span-5">
-            <div
-              className="rounded-3xl border p-6 shadow-xl"
+          <h1 style={{ ["--d" as string]: "150ms" }} className="aisa-hero-in mt-7 text-5xl font-extrabold leading-[1.05] tracking-tight sm:text-6xl lg:text-7xl">
+            <span style={{ color: 'var(--text-dark)' }}>The Future of</span>
+            <br />
+            <span
+              className="aisa-shine-text bg-clip-text text-transparent"
               style={{
-                background: 'var(--modal-gradient)',
-                borderColor: 'var(--card-border)',
+                backgroundImage:
+                  'linear-gradient(90deg, #4F8EF7 0%, #7C6CF0 25%, #A78BFA 50%, #7C6CF0 75%, #4F8EF7 100%)',
               }}
             >
-              <div
-                className="flex items-center justify-between border-b pb-4"
-                style={{ borderColor: 'var(--border-light)' }}
-              >
-                <div className="flex items-center gap-2.5">
-                  <img
-                    src="/images/aisa-mark.png"
-                    alt="AISA™"
-                    className="h-9 w-9 rounded-xl object-contain"
-                  />
-                  <div>
-                    <div className="text-sm font-extrabold" style={{ color: 'var(--text-dark)' }}>
-                      AISA™ Workspace
-                    </div>
-                    <div className="text-[11px] font-medium" style={{ color: 'var(--text-muted)' }}>
-                      Same experience as AISA™ Mobile
-                    </div>
-                  </div>
-                </div>
-                <span
-                  className="rounded-full px-2.5 py-1 text-[10px] font-bold"
-                  style={{ background: 'var(--pill-bg)', color: 'var(--primary-text)' }}
-                >
-                  LIVE SYNC
-                </span>
-              </div>
+              Conversational AI
+            </span>
+          </h1>
 
-              <div className="my-6 text-center">
-                <img
-                  src="/images/aisa-logo.png"
-                  alt="AISA™ AI Assistant"
-                  className="mx-auto mb-3 h-14 w-auto object-contain"
-                />
-                <p className="text-sm font-bold" style={{ color: 'var(--text-dark)' }}>
-                  How can AISA™ help you today?
-                </p>
-                <div className="mt-4 grid grid-cols-2 gap-2 text-left">
-                  {[
-                    'Help me write an email',
-                    'Create a business plan',
-                    'Explain something simply',
-                    'Help me solve a problem',
-                  ].map((prompt) => (
-                    <Link
-                      key={prompt}
-                      href={`/chat?initialPrompt=${encodeURIComponent(prompt)}`}
-                      className="rounded-2xl border px-3 py-2.5 text-xs font-semibold transition hover:opacity-90"
-                      style={{
-                        background: 'var(--suggestion-bg)',
-                        borderColor: 'var(--suggestion-border)',
-                        color: 'var(--text-dark)',
-                      }}
-                    >
-                      {prompt}
-                    </Link>
-                  ))}
-                </div>
-              </div>
+          <p
+            className="aisa-hero-in mt-7 max-w-3xl text-base font-medium leading-relaxed sm:text-lg"
+            style={{ color: 'var(--text-muted)', ["--d" as string]: "300ms" }}
+          >
+            AISA™ is an advanced AI platform designed to empower users with intelligent tools for
+            comprehensive research, creative content generation, and insightful data analysis. We
+            use Google Sign-In to securely authenticate users, personalize their workspaces, and
+            synchronize their tasks across devices.
+          </p>
 
-              <Link
-                href="/chat"
-                className="flex w-full items-center justify-between rounded-2xl border px-4 py-3 text-xs font-semibold shadow-xs transition hover:opacity-95"
-                style={{
-                  background: 'var(--input-bg)',
-                  borderColor: 'var(--card-border)',
-                  color: 'var(--text-muted)',
-                }}
-              >
-                <span>Ask AISA™ anything...</span>
-                <span
-                  className="flex h-7 w-7 items-center justify-center rounded-xl text-white"
-                  style={{ background: 'var(--primary)' }}
-                >
-                  <ArrowRight className="h-3.5 w-3.5" />
-                </span>
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Features Overview */}
-      <section
-        className="border-t px-4 py-16 sm:px-6"
-        style={{
-          borderColor: 'var(--border-light)',
-          background: 'var(--surface-bg)',
-        }}
-      >
-        <div className="mx-auto max-w-7xl">
-          <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
-            <div>
-              <span
-                className="inline-block rounded-full px-3 py-1 text-xs font-bold uppercase tracking-wider"
-                style={{ background: 'var(--pill-bg)', color: 'var(--primary-text)' }}
-              >
-                Why AISA™
-              </span>
-              <h2
-                className="mt-3 text-2xl font-extrabold tracking-tight sm:text-3xl"
-                style={{ color: 'var(--text-dark)' }}
-              >
-                Built for Productivity, Voice &amp; Multi-Agent Workflows
-              </h2>
-            </div>
-            <Link
-              href="/features"
-              className="inline-flex items-center gap-1.5 text-sm font-bold hover:underline"
-              style={{ color: 'var(--primary-text)' }}
-            >
-              <span>See all features</span>
-              <ArrowRight className="h-4 w-4" />
-            </Link>
-          </div>
-
-          <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {FEATURE_HIGHLIGHTS.map((feat) => {
-              const Icon = feat.icon;
-              return (
-                <div
-                  key={feat.title}
-                  className="aisa-card rounded-3xl p-6 transition hover:-translate-y-0.5 hover:shadow-md"
-                >
-                  <div
-                    className="mb-4 flex h-11 w-11 items-center justify-center rounded-2xl"
-                    style={{ background: 'var(--pill-bg)', color: 'var(--primary)' }}
-                  >
-                    <Icon className="h-5 w-5" />
-                  </div>
-                  <h3 className="text-base font-extrabold" style={{ color: 'var(--text-dark)' }}>
-                    {feat.title}
-                  </h3>
-                  <p
-                    className="mt-2 text-xs leading-relaxed sm:text-sm"
-                    style={{ color: 'var(--text-muted)' }}
-                  >
-                    {feat.desc}
-                  </p>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* Bottom CTA Banner */}
-      <section className="px-4 pt-12 pb-16 sm:px-6">
-        <div
-          className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-6 rounded-3xl p-8 text-white shadow-xl sm:flex-row sm:p-12"
-          style={{
-            background: 'linear-gradient(90deg, #4F46E5 0%, #7C3AED 100%)',
-          }}
-        >
-          <div className="max-w-xl">
-            <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-indigo-100">
-              <Bot className="h-4 w-4" />
-              <span>Ready to begin?</span>
-            </div>
-            <h2 className="mt-2 text-2xl font-extrabold sm:text-3xl">
-              Launch the AISA™ App in Your Browser
-            </h2>
-            <p className="mt-2 text-sm text-indigo-100">
-              Start chatting with AISA™, explore AI Mall agents, or sign in to sync your
-              existing mobile app account.
-            </p>
-          </div>
-          <div className="flex flex-wrap gap-3">
+          <div style={{ ["--d" as string]: "450ms" }} className="aisa-hero-in mt-9 flex flex-wrap items-center justify-center gap-4">
             <Link
               href="/chat"
-              className="inline-flex items-center gap-2 rounded-2xl bg-white px-6 py-3 text-sm font-bold text-[#4338CA] shadow transition hover:bg-indigo-50"
+              className="inline-flex items-center gap-2 rounded-2xl px-7 py-3.5 text-sm font-bold text-white shadow-lg transition hover:-translate-y-0.5 hover:opacity-95"
+              style={{ background: 'linear-gradient(90deg, #4F46E5 0%, #7C3AED 100%)' }}
             >
               <span>Explore AISA™</span>
-              <ArrowRight className="h-4 w-4" />
-            </Link>
-            <Link
-              href="/contact"
-              className="inline-flex items-center gap-2 rounded-2xl border border-white/40 px-5 py-3 text-sm font-bold text-white transition hover:bg-white/10"
-            >
-              <span>Contact Us</span>
+              <ArrowRight className="aisa-nudge h-4 w-4" />
             </Link>
           </div>
         </div>
       </section>
+
+      <LandingSections />
     </WebsiteShell>
   );
 }

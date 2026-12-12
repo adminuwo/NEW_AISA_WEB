@@ -28,7 +28,6 @@ import {
   Palette,
   Search,
   Shield,
-  ShieldAlert,
   ShieldCheck,
   Smartphone,
   Sparkles,
@@ -334,6 +333,8 @@ export function SettingsPanel({
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
   const [confirmDeleteOpen, setConfirmDeleteOpen] = useState(false);
+  const [deleteConfirmText, setDeleteConfirmText] = useState('');
+  const [deleting, setDeleting] = useState(false);
   const [infoModal, setInfoModal] = useState<'privacy' | 'help' | 'about' | null>(null);
   const [privacyTab, setPrivacyTab] = useState<'privacy' | 'terms' | 'cookies'>('privacy');
   const hydratedRef = useRef(false);
@@ -540,9 +541,12 @@ export function SettingsPanel({
   };
 
   const handleDeleteAccount = async () => {
+    if (deleteConfirmText.trim().toLowerCase() !== 'delete' || deleting) return;
+    setDeleting(true);
     try {
       await deleteMyAccount();
       setConfirmDeleteOpen(false);
+      setDeleteConfirmText('');
       onClose?.();
       logout();
       showPopup({
@@ -560,6 +564,8 @@ export function SettingsPanel({
         title: 'Delete Failed',
         message: failMsg,
       });
+    } finally {
+      setDeleting(false);
     }
   };
 
@@ -600,11 +606,6 @@ export function SettingsPanel({
 
   return (
     <div className="space-y-5">
-      {statusMsg && (
-        <div className="rounded-2xl border border-emerald-200/80 bg-emerald-50/90 px-4 py-2.5 text-xs text-emerald-800">
-          {statusMsg}
-        </div>
-      )}
       {errorMsg && (
         <div className="rounded-2xl border border-rose-200/80 bg-rose-50/90 px-4 py-2.5 text-xs text-rose-800">
           {errorMsg}
@@ -1261,67 +1262,10 @@ export function SettingsPanel({
 
       {/* Footer Logout / Delete Account */}
       {isAuthenticated && (
-        confirmDeleteOpen ? (
-          <div className="rounded-2xl border border-rose-200 bg-rose-50/90 p-4">
-            <div className="text-xs font-bold text-rose-800">
-              {t('deleteAccountConfirmDesc') ||
-                'Are you sure you want to permanently delete your AISA™ account?'}
-            </div>
-            <div className="mt-3 flex justify-end gap-2">
-              <button
-                type="button"
-                onClick={() => setConfirmDeleteOpen(false)}
-                className="rounded-xl px-3 py-1.5 text-xs font-semibold transition hover:opacity-85"
-                style={{ background: 'var(--card-bg)', color: 'var(--text-muted)' }}
-              >
-                {t('cancel') || 'Cancel'}
-              </button>
-              <button
-                type="button"
-                onClick={() => void handleDeleteAccount()}
-                className="rounded-xl bg-rose-600 px-4 py-1.5 text-xs font-bold text-white hover:bg-rose-700"
-              >
-                {t('deleteForeverBtn') || 'Delete Forever'}
-              </button>
-            </div>
-          </div>
-        ) : (
           <div
-            className="flex flex-wrap items-center justify-between gap-3 border-t pt-4"
+            className="flex flex-wrap items-center justify-end gap-3 border-t pt-4"
             style={{ borderColor: 'var(--border-light)' }}
           >
-            <div className="flex flex-wrap gap-4 text-xs font-semibold" style={{ color: 'var(--primary-text)' }}>
-              <button
-                type="button"
-                onClick={() => {
-                  setPrivacyTab('privacy');
-                  setInfoModal('privacy');
-                }}
-                className="hover:underline"
-              >
-                {t('legalTabPrivacy') || 'Privacy'}
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setPrivacyTab('terms');
-                  setInfoModal('privacy');
-                }}
-                className="hover:underline"
-              >
-                {t('legalTabTerms') || 'Terms'}
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setPrivacyTab('cookies');
-                  setInfoModal('privacy');
-                }}
-                className="hover:underline"
-              >
-                {t('legalTabCookies') || 'Cookies'}
-              </button>
-            </div>
             <div className="flex items-center gap-2.5">
               <button
                 type="button"
@@ -1334,17 +1278,91 @@ export function SettingsPanel({
               </button>
               <button
                 type="button"
-                onClick={() => setConfirmDeleteOpen(true)}
+                onClick={() => {
+                  setDeleteConfirmText('');
+                  setConfirmDeleteOpen(true);
+                }}
                 className="inline-flex items-center gap-1.5 rounded-2xl bg-rose-600 px-4 py-2 text-xs font-bold text-white shadow-xs hover:bg-rose-700"
               >
-                <ShieldAlert className="h-3.5 w-3.5" />
                 <Trash2 className="h-3.5 w-3.5" />
                 <span>{t('deleteAccount') || 'Delete Account'}</span>
               </button>
             </div>
           </div>
-        )
       )}
+
+      {/* Delete Account — type DELETE to confirm */}
+      {confirmDeleteOpen &&
+        typeof document !== 'undefined' &&
+        createPortal(
+          <div
+            className="fixed inset-0 z-[130] flex items-center justify-center bg-black/45 px-4 backdrop-blur-xs"
+            onClick={() => !deleting && setConfirmDeleteOpen(false)}
+            role="alertdialog"
+            aria-modal="true"
+            aria-labelledby="aisa-delete-title"
+          >
+            <div
+              className="aisa-card w-full max-w-sm rounded-3xl p-6 text-center shadow-2xl"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <span className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-rose-100 text-rose-600">
+                <Trash2 className="h-6 w-6" />
+              </span>
+              <h3
+                id="aisa-delete-title"
+                className="text-base font-extrabold"
+                style={{ color: 'var(--text-dark)' }}
+              >
+                {t('deleteAccount') || 'Delete Account'}
+              </h3>
+              <p className="mt-2 text-xs leading-relaxed" style={{ color: 'var(--text-muted)' }}>
+                {t('deleteAccountConfirmDesc') ||
+                  'This will permanently delete your AISA™ account and all saved chats. This cannot be undone.'}
+              </p>
+              <p className="mt-3 text-xs font-semibold" style={{ color: 'var(--text-dark)' }}>
+                Type <span className="font-extrabold text-rose-600">DELETE</span> to confirm
+              </p>
+              <input
+                autoFocus
+                type="text"
+                value={deleteConfirmText}
+                onChange={(e) => setDeleteConfirmText(e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter') void handleDeleteAccount();
+                }}
+                placeholder="DELETE"
+                disabled={deleting}
+                className="mt-2 w-full rounded-2xl border px-3.5 py-2.5 text-center text-sm font-semibold tracking-widest outline-none"
+                style={{
+                  borderColor: 'var(--card-border)',
+                  background: 'var(--card-bg)',
+                  color: 'var(--text-dark)',
+                }}
+              />
+              <div className="mt-5 flex flex-row gap-2.5">
+                <button
+                  type="button"
+                  disabled={deleting}
+                  onClick={() => setConfirmDeleteOpen(false)}
+                  className="flex-1 rounded-2xl border px-4 py-2.5 text-xs font-bold transition hover:bg-black/5"
+                  style={{ borderColor: 'var(--card-border)', color: 'var(--text-dark)' }}
+                >
+                  {t('cancel') || 'Cancel'}
+                </button>
+                <button
+                  type="button"
+                  disabled={deleteConfirmText.trim().toLowerCase() !== 'delete' || deleting}
+                  onClick={() => void handleDeleteAccount()}
+                  className="flex-1 rounded-2xl bg-rose-600 px-4 py-2.5 text-xs font-bold text-white transition hover:bg-rose-700 disabled:cursor-not-allowed disabled:opacity-40"
+                >
+                  {deleting ? '...' : t('deleteForeverBtn') || 'Delete Forever'}
+                </button>
+              </div>
+            </div>
+          </div>,
+          document.body
+        )}
 
       {/* Full-Viewport Portal Modal for Privacy & Security, Help & Support, and About AISA™ */}
       {infoModal &&

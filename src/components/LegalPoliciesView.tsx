@@ -51,6 +51,7 @@ export function LegalPoliciesView({
     { title: t('legalPrivacy2Title'), body: t('legalPrivacy2Body') },
     { title: t('legalPrivacy3Title'), body: t('legalPrivacy3Body') },
     { title: t('legalPrivacy4Title'), body: t('legalPrivacy4Body') },
+    { title: t('legalPrivacy5Title'), body: t('legalPrivacy5Body') },
   ];
 
   const termsSections = [

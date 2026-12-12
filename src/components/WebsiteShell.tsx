@@ -3,10 +3,11 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Menu, X } from 'lucide-react';
+import { Menu, Moon, Sun, X } from 'lucide-react';
 import { SeoFooter } from '@/components/SeoFooter';
 import { LanguageCode } from '@/constants/i18n';
 import { useLanguage } from '@/context/LanguageContext';
+import { useTheme } from '@/context/ThemeContext';
 
 const NAV_COPY: Record<
   LanguageCode,
@@ -33,7 +34,64 @@ const NAV_COPY: Record<
   pt: { home: 'Início', features: 'Recursos', about: 'Sobre nós', contact: 'Contato', signUp: 'Cadastrar' },
 };
 
-export function WebsiteShell({ children }: { children: React.ReactNode }) {
+function LandingHeader() {
+  const { themeName, setThemeName } = useTheme();
+  const isDark = themeName === 'Dark';
+
+  return (
+    <header className="absolute inset-x-0 top-0 z-20 mx-auto flex w-full max-w-[1400px] items-center justify-between px-4 py-5 sm:px-8">
+      <Link href="/" aria-label="AISA™ Home" className="inline-flex flex-col items-center">
+        <img src="/images/aisa-mark.png" alt="AISA™ Logo" className="h-14 w-14 object-contain sm:h-16 sm:w-16" />
+        <span
+          className="-mt-1 text-[13px] font-bold uppercase tracking-[0.4em] sm:text-sm"
+          style={{ color: '#6D4AE8' }}
+        >
+          AISA<sup className="ml-1 text-[13px] font-extrabold tracking-normal sm:text-base">™</sup>
+        </span>
+      </Link>
+      <div className="flex items-center gap-3 sm:gap-4">
+        <button
+          type="button"
+          role="switch"
+          aria-checked={isDark}
+          aria-label="Toggle theme"
+          onClick={() => setThemeName(isDark ? 'Light' : 'Dark')}
+          className="relative inline-flex h-8 w-14 items-center rounded-full border transition"
+          style={{
+            background: isDark ? 'rgba(139, 92, 246, 0.35)' : 'rgba(96, 165, 250, 0.35)',
+            borderColor: 'var(--card-border)',
+          }}
+        >
+          <span
+            className="absolute top-0.5 flex h-6 w-6 items-center justify-center rounded-full bg-white shadow transition-all"
+            style={{ left: isDark ? '1.65rem' : '0.15rem', color: isDark ? '#7C3AED' : '#F59E0B' }}
+          >
+            {isDark ? <Moon className="h-3.5 w-3.5" /> : <Sun className="h-3.5 w-3.5" />}
+          </span>
+        </button>
+        <Link
+          href="/login"
+          className="rounded-2xl border px-5 py-2.5 text-sm font-bold shadow-xs transition hover:opacity-90"
+          style={{
+            background: 'var(--pill-bg)',
+            borderColor: 'var(--suggestion-border)',
+            color: 'var(--text-dark)',
+          }}
+        >
+          Get Started
+        </Link>
+      </div>
+    </header>
+  );
+}
+
+export function WebsiteShell({
+  children,
+  variant = 'default',
+}: {
+  children: React.ReactNode;
+  variant?: 'default' | 'landing';
+}) {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
   const { languageCode, t } = useLanguage();
@@ -46,6 +104,21 @@ export function WebsiteShell({ children }: { children: React.ReactNode }) {
     { href: '/contact', label: nav.contact },
     { href: '/plans', label: languageCode === 'en' ? 'Plans' : t('planBtnLabel') || 'Plans' },
   ];
+
+  if (variant === 'landing') {
+    return (
+      <div
+        className="aisa-landing aisa-gradient-bg flex min-h-screen flex-col"
+        style={{ color: 'var(--text-dark)' }}
+      >
+        <div className="relative flex flex-1 flex-col">
+          <LandingHeader />
+          <main className="flex flex-1 flex-col">{children}</main>
+        </div>
+        <SeoFooter />
+      </div>
+    );
+  }
 
   return (
     <div

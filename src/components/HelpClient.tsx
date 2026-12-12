@@ -245,11 +245,6 @@ export function HelpClient({
             {t('supportDesk') || 'Support Desk'}
           </h2>
 
-          {statusMsg && (
-            <div className="rounded-xl border border-emerald-300 bg-emerald-50 px-3 py-2 text-xs text-emerald-800">
-              {statusMsg}
-            </div>
-          )}
           {errorMsg && (
             <div className="rounded-xl border border-rose-300 bg-rose-50 px-3 py-2 text-xs text-rose-800">
               {errorMsg}
